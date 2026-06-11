@@ -1,17 +1,42 @@
 {
   "name": "joinmarket-schedule",
   "version": "0.1.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Creates and explains JoinMarket schedule files.",
+  "type": "module",
+  "main": "dist/schedule.js",
+  "types": "dist/schedule.d.ts",
+  "bin": {
+    "schedule": "dist/schedule.js"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsc",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage --coverage.reporter=lcov",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "docs": "typedoc src/schedule.ts"
   },
   "keywords": [],
   "author": "John Bolton <jambolo@users.noreply.github.com> (https://jambolo.github.io)",
   "license": "MIT",
   "private": true,
+  "packageManager": "pnpm@10.20.0",
   "dependencies": {
     "papaparse": "^5.5.2",
     "yargs": "^17.7.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^25.9.3",
+    "@types/papaparse": "^5.5.2",
+    "@types/yargs": "^17.0.35",
+    "@vitest/coverage-v8": "^4.1.8",
+    "eslint": "^10.4.1",
+    "prettier": "^3.8.4",
+    "typedoc": "^0.28.19",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.61.0",
+    "vitest": "^4.1.8"
   }
 }
